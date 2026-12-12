@@ -166,6 +166,7 @@ nav button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;back
   <label>信箱</label><input id="lEmail" type="email" autocomplete="username">
   <label>密碼</label><input id="lPwd" type="password" autocomplete="current-password">
   <button class="btn big" data-act="login">登入</button>
+  <button class="btn line sm" data-act="resetPwd" style="margin:10px auto 0;display:block">忘記密碼？寄重設信到上面的信箱</button>
 </div>
 
 <div class="wrap" id="app" style="display:none">
@@ -698,6 +699,7 @@ const ACT={
     catch(e){toast('登入失敗：信箱或密碼錯誤')}
   },
   logout(){auth.signOut()},
+  async resetPwd(){const m=$('lEmail').value.trim();if(!m)return toast('請先在上面輸入登入用的信箱');try{await auth.sendPasswordResetEmail(m);toast('已寄出重設密碼信，請到信箱收信（也看一下垃圾郵件）')}catch(e){toast(/user-not-found|invalid-email/.test(e.code||'')?'這個信箱不是登入帳號，請換一個試試':'寄送失敗：'+(e.code||e.message))}},
   nav(id,_,t){
     document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
     document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===t));
