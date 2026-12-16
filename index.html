@@ -1257,7 +1257,8 @@ const CMAP={'連身衣':'其他','外套背心':'外套/針織','上衣':'上衣
 const KOC={'象牙白':'아이보리','象牙':'아이보리','米色':'베이지','米':'베이지','咖啡':'브라운','深咖啡':'진브라운','奶油':'크림','黑':'블랙','灰':'그레이','淺灰':'연그레이','炭灰':'차콜','麻灰':'멜란그레이','深灰':'다크그레이','粉':'핑크','深粉':'진핑크','紅':'레드','藍':'블루','淺藍':'소라','海軍藍':'네이비','紫':'퍼플','淺紫':'연보라','橄欖綠':'올리브','橄欖':'올리브','綠':'그린','芥末黃':'머스터드','黃':'옐로','卡其':'카키','駝色':'카멜','酒紅':'와인','磚紅':'브릭','紅格':'레드체크','綠格':'그린체크','藍綠':'블루그린','焦糖':'카라멜','中藍':'중청','單色':'원컬러','單色（奶油）':'원컬러'};
 const copt=v=>String(v).split('、').map(x=>x.replace(/共.*$/,'').trim()).filter(Boolean);
 const csz=d=>String(d.sz).replace(/（.*?）/g,'').split('・').map(x=>x.trim().split(' ')[0]).filter(Boolean);
-const zl=(d,z)=>d.zcm&&d.zcm[z]?`${z}（${d.zcm[z]}）`:z;
+const zl=(d,z)=>d.zcm&&d.zcm[z]?`${z}（${String(d.zcm[z]).split('・')[0]}）`:z;
+const zfull=(d,z)=>d.zcm&&d.zcm[z]?`${z}：${d.zcm[z]}`:'';
 const cp=(d,c)=>(d.cpr&&d.cpr[c])||d.pr;
 const cget=(b,n)=>CAT.find(x=>x.b===b&&x.n==n);
 const cstall=b=>allStalls.find(s=>String(s.code||'').toUpperCase()===CB[b].code);
