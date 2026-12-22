@@ -561,7 +561,7 @@ function renderStock(){
     const sold=ships.filter(h=>h.productId===p.id).reduce((a,h)=>a+sumQty(h),0);
     const ac=avgCost(p);
     const price=[krwRange(p),ac?'平均成本 '+nt(ac)+'/件':'',pNt(p)?'售 '+nt(pNt(p)):'',sold?'已賣 '+sold+' 件':''].filter(Boolean).join(' · ');
-    return `<div class="box"><div class="prod" data-act="editProd" data-id="${p.id}"><img src="${esc(p.image||ph)}" alt="" loading="lazy"><div class="info">${p.sku?`<div class="muted" style="font-weight:700;letter-spacing:.5px">${esc(p.sku)}</div>`:''}<b>${esc(p.name)}</b><div style="margin:4px 0"><span class="tag">${esc(p.category||'未分類')}</span><span class="tag">${esc(stallName(p.stallId))}</span></div><div class="muted">${esc(price)}${p.note?' ・ '+esc(p.note):''}</div></div></div><div class="sizes">${sizes}</div>${sizeDetails(p)}</div>`;
+    return `<div class="box"><div class="prod" data-act="editProd" data-id="${p.id}"><img src="${esc(p.image||ph)}" alt="" loading="lazy"><div class="info">${p.sku?`<div class="muted" style="font-weight:700;letter-spacing:.5px">${esc(p.sku)}</div>`:''}<b>${esc(p.name)}</b>${koName(p)?`<div style="color:var(--sub);font-size:14px">${esc(koName(p))}</div>`:''}<div style="margin:4px 0"><span class="tag">${esc(p.category||'未分類')}</span><span class="tag">${esc(stallName(p.stallId))}</span></div><div class="muted">${esc(price)}${p.note?' ・ '+esc(p.note):''}</div></div></div><div class="sizes">${sizes}</div>${sizeDetails(p)}</div>`;
   }).join(''):`<div class="empty">${products.length?'找不到符合的款式':'還沒有款式，先新增一個吧'}</div>`;
 }
 function renderBuys(){
@@ -575,7 +575,7 @@ function renderBuys(){
     const arrived=b.status==='arrived';
     const q=Object.entries(b.qty||{}).filter(([,n])=>num(n)>0).map(([u,n])=>`${esc(u)}×${n}`).join('　');
     const pim=(allProducts.find(x=>x.id===b.productId)||{}).image;
-    return `<div class="box"><div style="display:flex;gap:12px;align-items:flex-start">${pim?`<img src="${esc(pim)}" alt="" loading="lazy" data-act="editProd" data-id="${b.productId}" style="width:84px;height:84px;flex:none;object-fit:cover;background:#fff;border-radius:8px;cursor:pointer">`:''}<div style="flex:1;min-width:0"><div class="row"><b>${skuOf(b.productId)?`<span class="muted">${esc(skuOf(b.productId))}</span> `:''}${esc(b.productName)}</b><span class="st ${arrived?'arrived':'ordered'}">${arrived?'已到貨':'已叫貨'}</span></div>
+    return `<div class="box"><div style="display:flex;gap:12px;align-items:flex-start">${pim?`<img src="${esc(pim)}" alt="" loading="lazy" data-act="editProd" data-id="${b.productId}" style="width:84px;height:84px;flex:none;object-fit:cover;background:#fff;border-radius:8px;cursor:pointer">`:''}<div style="flex:1;min-width:0"><div class="row"><b>${skuOf(b.productId)?`<span class="muted">${esc(skuOf(b.productId))}</span> `:''}${esc(b.productName)}</b><span class="st ${arrived?'arrived':'ordered'}">${arrived?'已到貨':'已叫貨'}</span></div>${(()=>{const pp=allProducts.find(x=>x.id===b.productId);const k=pp&&koName(pp);return k?`<div style="color:var(--sub);font-size:14px">${esc(k)}</div>`:''})()}
       <div class="row muted"><span>${esc(stallName(b.stallId))}</span><span>${esc(b.date)}</span></div>
       <div class="row"><span>${q||'—'}</span><span>${krw(sumQty(b)*num(b.krw))}</span></div>
       <div class="row muted"><span>匯率 ${rateOf(b)}${num(b.extraNt)?'・運費等 '+nt(b.extraNt):''}${b.fw?'・'+esc(b.fw.name)+' '+esc(b.fw.m)+(b.fw.kg?' '+b.fw.kg+'kg':''):''}</span><span>成本 ${nt(unitCost(b))}/件・共 ${nt(unitCost(b)*sumQty(b))}</span></div>
@@ -1254,6 +1254,7 @@ let CAT=[],catBrand='all',catCat='全部',catPick=false,CART={};
 const CB={vb:{name:'Valubebe 벨루베베',code:'VB',min:'首次交易至少 2 款、3 件以上'},ao:{name:'Aosta 아오스타',code:'AO',min:''},el:{name:'ELOV 엘로브',code:'EL',min:'每款至少 2 件'},al:{name:'ALADIN 알라딘키즈',code:'AL',min:'每款至少要有一個顏色買 3 件以上，其他顏色才能各買 1 件'}};
 const CCATS=['全部','連身衣','外套背心','上衣','洋裝','褲裙','帽子配件','襪子','鞋子'];
 const CMAP={'連身衣':'其他','外套背心':'外套/針織','上衣':'上衣/T恤','洋裝':'其他','褲裙':'褲子/裙裝','帽子配件':'配件/鞋帽','襪子':'配件/鞋帽','鞋子':'配件/鞋帽'};
+function koName(p){if(!p)return'';let base=p.ko||'';if(!base&&p.note&&p.note.includes('・型錄'))base=p.note.split('・型錄')[0].trim();if(!base)return'';const m=String(p.name||'').match(/（([^（）]+)）\s*$/);let c='';if(m){const z=m[1];const ko=z.match(/[가-힣]+/g);c=/^一組/.test(z)?'1세트(3컬러)':ko?ko.join(' '):(KOC[z]||'')}return c?`${base} / ${c}`:base}
 const KOC={'象牙白':'아이보리','象牙':'아이보리','米色':'베이지','米':'베이지','咖啡':'브라운','深咖啡':'진브라운','奶油':'크림','黑':'블랙','灰':'그레이','淺灰':'연그레이','炭灰':'차콜','麻灰':'멜란그레이','深灰':'다크그레이','粉':'핑크','深粉':'진핑크','紅':'레드','藍':'블루','淺藍':'소라','海軍藍':'네이비','紫':'퍼플','淺紫':'연보라','橄欖綠':'올리브','橄欖':'올리브','綠':'그린','芥末黃':'머스터드','黃':'옐로','卡其':'카키','駝色':'카멜','酒紅':'와인','磚紅':'브릭','紅格':'레드체크','綠格':'그린체크','藍綠':'블루그린','焦糖':'카라멜','中藍':'중청','單色':'원컬러','單色（奶油）':'원컬러'};
 const copt=v=>String(v).split('、').map(x=>x.replace(/共.*$/,'').trim()).filter(Boolean);
 const csz=d=>String(d.sz).replace(/（.*?）/g,'').split('・').map(x=>x.trim().split(' ')[0]).filter(Boolean);
