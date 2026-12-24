@@ -1251,7 +1251,7 @@ $('bProd').addEventListener('change',()=>{
 $('q').addEventListener('input',renderStock);
 // ===== 型錄：檔口價目表 → 選款 → 一鍵轉成叫貨 =====
 let CAT=[],catBrand='all',catCat='全部',catPick=false,CART={};
-const CB={vb:{name:'Valubebe 벨루베베',code:'VB',min:'首次交易至少 2 款、3 件以上'},ao:{name:'Aosta 아오스타',code:'AO',min:''},el:{name:'ELOV 엘로브',code:'EL',min:'每款至少 2 件'},al:{name:'ALADIN 알라딘키즈',code:'AL',min:'每款至少要有一個顏色買 3 件以上，其他顏色才能各買 1 件'}};
+const CB={vb:{name:'Valubebe 벨루베베',code:'VB',min:'首次交易至少 2 款、3 件以上'},ao:{name:'Aosta 아오스타',code:'AO',min:''},el:{name:'ELOV 엘로브',code:'EL',min:'每款至少 2 件'},al:{name:'ALADIN 알라딘키즈',code:'AL',min:'每款至少要有一個顏色買 3 件以上，其他顏色才能各買 1 件'},ba:{name:'BELLA BAMBINA 벨라밤비나',code:'BA',min:'冬季特賣 7 折：整張訂單要 15 件以上才打折；已包好的訂單不能取消'}};
 const CCATS=['全部','連身衣','外套背心','上衣','洋裝','褲裙','帽子配件','襪子','鞋子'];
 const CMAP={'連身衣':'其他','外套背心':'外套/針織','上衣':'上衣/T恤','洋裝':'其他','褲裙':'褲子/裙裝','帽子配件':'配件/鞋帽','襪子':'配件/鞋帽','鞋子':'配件/鞋帽'};
 function koName(p){if(!p)return'';let base=p.ko||'';if(!base&&p.note&&p.note.includes('・型錄'))base=p.note.split('・型錄')[0].trim();if(!base)return'';const m=String(p.name||'').match(/（([^（）]+)）\s*$/);let c='';if(m){const z=m[1];const ko=z.match(/[가-힣]+/g);c=/^一組/.test(z)?'1세트(3컬러)':ko?ko.join(' '):(KOC[z]||'')}return c?`${base} / ${c}`:base}
@@ -1263,7 +1263,7 @@ const zfull=(d,z)=>d.zcm&&d.zcm[z]?`${z}：${d.zcm[z]}`:'';
 const cp=(d,c)=>(d.cpr&&d.cpr[c])||d.pr;
 const cget=(b,n)=>CAT.find(x=>x.b===b&&x.n==n);
 const cstall=b=>allStalls.find(s=>String(s.code||'').toUpperCase()===CB[b].code);
-const SZO=['XS','6M','12M','18M','S','M','L','XL','XXL','Free','12호','13호'];
+const SZO=['XXS','XS','6M','12M','18M','S','M','L','XL','XXL','Free','12호','13호','ADULT'];
 const cartSort=L=>L.slice().sort(([a],[b])=>{const A=a.split('|'),B=b.split('|');return (+A[1]-+B[1])||A[2].localeCompare(B[2],'zh-Hant')||((SZO.indexOf(A[3])+99)%99-(SZO.indexOf(B[3])+99)%99)});
 const crate=()=>num(settings.rate)||41.5;
 fetch('catalog/items.json').then(r=>r.json()).then(j=>{CAT=j;renderCat()}).catch(()=>{$('catInfo').textContent='型錄載入失敗，請重新整理'});
@@ -1425,6 +1425,7 @@ function renderCart(){
     <div class="row" style="border-top:1px solid var(--bd);padding-top:6px;font-weight:700"><span>${sty} 款 ${pcs} 件</span><span>${krw(w)}（≈${nt(w/crate())}）</span></div>
     ${b==='el'&&(()=>{const m={};L.forEach(([k,q])=>{const n=k.split('|')[1];m[n]=(m[n]||0)+q});return Object.values(m).some(v=>v<2)})()?`<div class="muted" style="color:var(--warn)">⚠ ${CB.el.min}</div>`:''}
     ${b==='al'&&(()=>{const m={};L.forEach(([k,q])=>{const[,n,c]=k.split('|');m[n]=m[n]||{};m[n][c]=(m[n][c]||0)+q});return Object.values(m).some(o=>Math.max(...Object.values(o))<3)})()?`<div class="muted" style="color:var(--warn)">⚠ ${CB.al.min}</div>`:''}
+    ${b==='ba'&&pcs<15?`<div class="muted" style="color:var(--warn)">⚠ ${CB.ba.min}（目前 ${pcs} 件）</div>`:''}
     ${b==='vb'&&(sty<2||pcs<3)?`<div class="muted" style="color:var(--warn)">⚠ ${CB.vb.min}</div>`:''}
     ${st?'':`<div class="muted" style="color:var(--warn)">⚠ 還沒有代號 ${CB[b].code} 的檔口，轉叫貨前請先新增</div>`}
     <button class="btn big line" data-act="cartCopy" data-id="${b}">📋 複製韓文訂單</button>
