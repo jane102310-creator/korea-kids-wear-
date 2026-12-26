@@ -1251,7 +1251,7 @@ $('bProd').addEventListener('change',()=>{
 $('q').addEventListener('input',renderStock);
 // ===== 型錄：檔口價目表 → 選款 → 一鍵轉成叫貨 =====
 let CAT=[],catBrand='all',catCat='全部',catPick=false,CART={};
-const CB={vb:{name:'Valubebe 벨루베베',code:'VB',min:'首次交易至少 2 款、3 件以上'},ao:{name:'Aosta 아오스타',code:'AO',min:''},el:{name:'ELOV 엘로브',code:'EL',min:'每款至少 2 件'},al:{name:'ALADIN 알라딘키즈',code:'AL',min:'每款至少要有一個顏色買 3 件以上，其他顏色才能各買 1 件'},ba:{name:'BELLA BAMBINA 벨라밤비나',code:'BA',min:'冬季特賣 7 折：整張訂單要 15 件以上才打折；已包好的訂單不能取消'}};
+const CB={vb:{name:'Valubebe 벨루베베',code:'VB',min:'首次交易至少 2 款、3 件以上'},ao:{name:'Aosta 아오스타',code:'AO',min:''},el:{name:'ELOV 엘로브',code:'EL',min:'每款至少 2 件'},al:{name:'ALADIN 알라딘키즈',code:'AL',min:'每款至少要有一個顏色買 3 件以上，其他顏色才能各買 1 件'},ba:{name:'BELLA BAMBINA 벨라밤비나',code:'BA',min:'冬季特賣 7 折：整張訂單要 15 件以上才打折；已包好的訂單不能取消'},mlk:{name:'milk balm 밀크밤',code:'MLK',min:'特賣款 7 折；標「不打折」的是세일 제외品項；最低訂購量待問'}};
 const CCATS=['全部','連身衣','外套背心','上衣','洋裝','褲裙','帽子配件','襪子','鞋子'];
 const CMAP={'連身衣':'其他','外套背心':'外套/針織','上衣':'上衣/T恤','洋裝':'其他','褲裙':'褲子/裙裝','帽子配件':'配件/鞋帽','襪子':'配件/鞋帽','鞋子':'配件/鞋帽'};
 function koName(p){if(!p)return'';let base=p.ko||'';if(!base&&p.note&&p.note.includes('・型錄'))base=p.note.split('・型錄')[0].trim();if(!base)return'';const m=String(p.name||'').match(/（([^（）]+)）\s*$/);let c='';if(m){const z=m[1];const ko=z.match(/[가-힣]+/g);c=/^一組/.test(z)?'1세트(3컬러)':ko?ko.join(' '):(KOC[z]||'')}return c?`${base} / ${c}`:base}
